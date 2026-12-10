@@ -24,7 +24,7 @@ final readonly class SpanExporter
         $body = ['resourceSpans' => [['resource' => ['attributes' => TelemetryResource::attributes()], 'scopeSpans' => [['scope' => ['name' => 'laravel.runtime'], 'spans' => $spans]]]]];
         try {
             $response = Http::timeout(max(0.05, min(10.0, (float) config('tracing.timeout', 10.0))))
-                ->connectTimeout(1.0)->withoutRedirecting()->asJson()->post($endpoint, $body);
+                ->connectTimeout(10.0)->withoutRedirecting()->asJson()->post($endpoint, $body);
             if (! $response->successful() || (int) $response->json('partialSuccess.rejectedSpans', 0) > 0) {
                 $this->signals->record('trace_export');
                 $this->signals->gauges(['trace_export_up' => 0]);
