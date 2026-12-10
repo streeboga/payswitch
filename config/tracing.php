@@ -14,5 +14,5 @@ return [
     'version' => env('DEPLOY_SHA', env('APP_VERSION', 'unknown')),
     'environment' => env('DEPLOYMENT_ENVIRONMENT', 'prod'),
     'request_span' => 'payswitch.request',
-    'timeout' => 0.5,
+    'timeout' => 10.0,
 ];
