@@ -29,7 +29,7 @@ final class MetricsExporter
         $this->exporting = true;
         try {
             $body = ['resourceMetrics' => [['resource' => ['attributes' => TelemetryResource::attributes()], 'scopeMetrics' => [['scope' => ['name' => 'laravel.runtime'], 'metrics' => $this->metrics()]]]]];
-            $response = Http::timeout(10.0)->connectTimeout(1.0)->withoutRedirecting()->asJson()->post($endpoint, $body);
+            $response = Http::timeout(10.0)->connectTimeout(10.0)->withoutRedirecting()->asJson()->post($endpoint, $body);
             if (! $response->successful() || (int) $response->json('partialSuccess.rejectedDataPoints', 0) > 0) {
                 $this->signals->record('metrics_export');
                 $this->signals->gauges(['metrics_export_up' => 0]);
